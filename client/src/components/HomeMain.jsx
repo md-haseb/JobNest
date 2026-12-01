@@ -10,6 +10,10 @@ function HomeMain() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [nextCursor, setNextCursor] = useState(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState("");
+
   const [visibleCount, setVisibleCount] = useState(10);
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -202,13 +206,62 @@ function HomeMain() {
     setVisibleCount(10);
   };
 
+  const handleLoadMore = async () => {
+    // Check whether more fetched jobs are already available
+    if (visibleCount < sortedJobs.length) {
+      setVisibleCount((prev) => prev + 10);
+      return;
+    }
+
+    // No more batches available
+    if (!nextCursor || loadingMore) return;
+
+    try {
+      setLoadingMore(true);
+      setLoadMoreError("");
+
+      // Fetch the next batch using the cursor
+      const data = await fetchJobs(nextCursor);
+
+      // Add newly fetched jobs to existing jobs
+      setJobs((prevJobs) => [...prevJobs, ...data.jobs]);
+
+      // Store the cursor for the following batch
+      setNextCursor(data.nextCursor);
+
+      // Display 10 more jobs
+      setVisibleCount((prev) => prev + 10);
+    } catch (error) {
+      setLoadMoreError(error.message);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  // useEffect(() => {
+  //   async function loadJobs() {
+  //     try {
+  //       const data = await fetchJobs();
+  //       console.log(data);
+
+  //       setJobs(data);
+  //     } catch (error) {
+  //       setError(error.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+
+  //   loadJobs();
+  // }, []);
+
   useEffect(() => {
     async function loadJobs() {
       try {
         const data = await fetchJobs();
-        console.log(data);
 
-        setJobs(data);
+        setJobs(data.jobs);
+        setNextCursor(data.nextCursor);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -493,16 +546,21 @@ function HomeMain() {
         </div>
 
         {/* 4. Load more jobs */}
-        {!loading && !error && visibleCount < sortedJobs.length && (
-          <div className="load-more-container">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((prev) => prev + 10)}
-            >
-              Load More Jobs
-            </button>
-          </div>
-        )}
+        {!loading &&
+          !error &&
+          (visibleCount < sortedJobs.length || nextCursor) && (
+            <div className="load-more-container">
+              <button
+                type="button"
+                onClick={handleLoadMore}
+                disabled={loadingMore}
+              >
+                {loadingMore ? "Loading..." : "Load More Jobs"}
+              </button>
+
+              {loadMoreError && <p role="alert">{loadMoreError}</p>}
+            </div>
+          )}
       </section>
     </main>
   );
