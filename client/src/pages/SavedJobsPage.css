@@ -1,0 +1,214 @@
+.saved-jobs-page {
+  min-height: 65vh;
+  padding: 55px 24px 80px;
+  background-color: #f8f9fc;
+}
+
+.saved-jobs-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Page Header */
+
+.saved-jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.saved-jobs-header h1 {
+  margin: 0 0 9px;
+  color: #1e293b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.saved-jobs-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Saved Jobs Count */
+
+.saved-jobs-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #e0e3f5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #242590;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Saved Jobs Content */
+
+.saved-jobs-content {
+  width: 100%;
+}
+
+.saved-jobs-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.saved-jobs-section-header h2 {
+  margin: 0;
+  color: #334155;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.saved-jobs-section-header span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.saved-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Empty State */
+
+.saved-jobs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  padding: 45px 25px;
+  border: 1px solid #e8eaf2;
+  border-radius: 12px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.empty-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background-color: #f0f0ff;
+  color: #242590;
+}
+
+.empty-bookmark-icon {
+  position: absolute;
+  right: -5px;
+  bottom: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background-color: #242590;
+  color: #ffffff;
+}
+
+.saved-jobs-empty h2 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.saved-jobs-empty p {
+  max-width: 440px;
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Browse Jobs Button */
+
+.browse-jobs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid #242590;
+  border-radius: 7px;
+  background-color: #242590;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.browse-jobs-btn:hover {
+  border-color: #1b1b70;
+  background-color: #1b1b70;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .saved-jobs-page {
+    padding: 35px 18px 60px;
+  }
+
+  .saved-jobs-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 28px;
+  }
+
+  .saved-jobs-header h1 {
+    font-size: 26px;
+  }
+
+  .saved-jobs-empty {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .saved-jobs-page {
+    padding: 28px 14px 45px;
+  }
+
+  .saved-jobs-header h1 {
+    font-size: 24px;
+  }
+
+  .saved-jobs-header p {
+    font-size: 14px;
+  }
+
+  .saved-jobs-section-header h2 {
+    font-size: 15px;
+  }
+
+  .saved-jobs-empty {
+    padding: 35px 18px;
+  }
+
+  .saved-jobs-empty h2 {
+    font-size: 19px;
+  }
+}

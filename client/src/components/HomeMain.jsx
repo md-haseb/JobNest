@@ -238,23 +238,6 @@ function HomeMain() {
     }
   };
 
-  // useEffect(() => {
-  //   async function loadJobs() {
-  //     try {
-  //       const data = await fetchJobs();
-  //       console.log(data);
-
-  //       setJobs(data);
-  //     } catch (error) {
-  //       setError(error.message);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   }
-
-  //   loadJobs();
-  // }, []);
-
   useEffect(() => {
     async function loadJobs() {
       try {

@@ -118,6 +118,10 @@
   border-color: #242590;
 }
 
+.save-button.saved {
+  color: #242590;
+}
+
 /* Responsive design */
 
 @media (max-width: 650px) {
