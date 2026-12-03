@@ -1,11 +1,3 @@
-// import SavedJobsMain from "../components/SavedJobsMain.jsx";
-
-// function SavedJobs() {
-//   return <SavedJobsMain />;
-// }
-
-// export default SavedJobs;
-
 import { Bookmark, BriefcaseBusiness, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 

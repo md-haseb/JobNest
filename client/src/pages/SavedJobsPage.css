@@ -1,6 +1,5 @@
 .saved-jobs-page {
-  min-height: 65vh;
-  padding: 55px 24px 80px;
+  padding: 45px 24px 60px;
   background-color: #f8f9fc;
 }
 
@@ -89,8 +88,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 380px;
-  padding: 45px 25px;
+  min-height: 300px;
+  padding: 25px 20px;
   border: 1px solid #e8eaf2;
   border-radius: 12px;
   background-color: #ffffff;
@@ -183,7 +182,7 @@
   }
 
   .saved-jobs-empty {
-    min-height: 340px;
+    min-height: 280px;
   }
 }
 
