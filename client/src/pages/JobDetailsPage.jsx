@@ -3,6 +3,8 @@ import "./JobDetailsPage.css";
 import { useState } from "react";
 import { useLocation, useParams, Link } from "react-router-dom";
 
+import { useSavedJobs } from "../context/SavedJobsContext.jsx";
+
 import {
   Building2,
   MapPin,
@@ -49,6 +51,8 @@ function JobDetailsPage() {
 
   const job = location.state?.job;
 
+  const { isJobSaved, toggleSavedJob } = useSavedJobs();
+
   const [applicationStatus, setApplicationStatus] = useState("");
 
   if (!job) {
@@ -58,6 +62,12 @@ function JobDetailsPage() {
       </main>
     );
   }
+
+  const saved = isJobSaved(job.id);
+
+  const handleSaveJob = () => {
+    toggleSavedJob(job);
+  };
 
   const salary =
     job.salary?.salaryMin != null && job.salary?.salaryMax != null
@@ -124,9 +134,14 @@ function JobDetailsPage() {
               </button>
             )}
 
-            <button type="button" className="save-job-button">
-              <Bookmark size={18} />
-              Save Job
+            <button
+              type="button"
+              className="save-job-button"
+              onClick={handleSaveJob}
+              aria-pressed={saved}
+            >
+              <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
+              {saved ? "Saved" : "Save Job"}
             </button>
           </div>
 

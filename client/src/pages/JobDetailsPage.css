@@ -393,6 +393,28 @@
   outline-offset: 3px;
 }
 
+.apply-button:disabled {
+  color: #9ca3af;
+  background-color: #f3f4f6;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+}
+
+.apply-button:disabled:hover {
+  background-color: #f3f4f6;
+  border-color: #e5e7eb;
+}
+
+.save-job-button[aria-pressed="true"] {
+  color: #242590;
+  background-color: #f0f0ff;
+  border-color: #c7c8f5;
+}
+
+.save-job-button[aria-pressed="true"]:hover {
+  background-color: #e5e5ff;
+}
+
 /* Tablet */
 
 @media (max-width: 900px) {
@@ -410,13 +432,7 @@
   }
 }
 
-/* Mobile */
-
-@media (max-width: 700px) {
-  .job-details-page {
-    padding: 24px 16px 40px;
-  }
-
+@media (max-width: 850px) {
   .job-details-container {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -424,6 +440,14 @@
 
   .job-sidebar {
     position: static;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .job-details-page {
+    padding: 24px 16px 40px;
   }
 
   .job-overview {
