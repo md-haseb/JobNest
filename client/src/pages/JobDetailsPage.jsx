@@ -109,9 +109,20 @@ function JobDetailsPage() {
         {/* Right column */}
         <aside className="job-sidebar">
           <div className="job-actions">
-            <button type="button" className="apply-button">
-              Apply Now
-            </button>
+            {job.applyLink ? (
+              <a
+                href={job.applyLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="apply-button"
+              >
+                Apply Now
+              </a>
+            ) : (
+              <button type="button" className="apply-button" disabled>
+                Application Link Unavailable
+              </button>
+            )}
 
             <button type="button" className="save-job-button">
               <Bookmark size={18} />
