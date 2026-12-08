@@ -20,13 +20,16 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import "./index.css";
 import App from "./App.jsx";
 import { SavedJobsProvider } from "./context/SavedJobsContext.jsx";
+import { TrackedJobsProvider } from "./context/TrackedJobsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <ScrollToTop />
       <SavedJobsProvider>
-        <App />
+        <TrackedJobsProvider>
+          <App />
+        </TrackedJobsProvider>
       </SavedJobsProvider>
     </BrowserRouter>
   </StrictMode>,

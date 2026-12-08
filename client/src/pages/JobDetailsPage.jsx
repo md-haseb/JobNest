@@ -1,6 +1,6 @@
 import "./JobDetailsPage.css";
 
-import { useState } from "react";
+import { useTrackedJobs } from "../context/TrackedJobsContext.jsx";
 import { useLocation, useParams, Link } from "react-router-dom";
 
 import { useSavedJobs } from "../context/SavedJobsContext.jsx";
@@ -53,7 +53,9 @@ function JobDetailsPage() {
 
   const { isJobSaved, toggleSavedJob } = useSavedJobs();
 
-  const [applicationStatus, setApplicationStatus] = useState("");
+  const { getJobStatus, trackJob } = useTrackedJobs();
+
+  const applicationStatus = getJobStatus(job.id);
 
   if (!job) {
     return (
@@ -155,7 +157,13 @@ function JobDetailsPage() {
                   id="track-job-status"
                   className="track-job-select"
                   value={applicationStatus}
-                  onChange={(e) => setApplicationStatus(e.target.value)}
+                  onChange={(e) => {
+                    const status = e.target.value;
+
+                    if (status) {
+                      trackJob(job, status);
+                    }
+                  }}
                 >
                   <option value="">Select application status</option>
                   <option value="Applied">Applied</option>
