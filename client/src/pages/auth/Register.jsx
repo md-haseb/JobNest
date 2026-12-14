@@ -1,10 +1,32 @@
 import { Link } from "react-router-dom";
+import { registerUser } from "../../services/authService";
+import { useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 function Register() {
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Firebase registration logic will go here.
+
+    const formData = new FormData(e.currentTarget);
+
+    const fullName = formData.get("fullName");
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    try {
+      const user = await registerUser(fullName, email, password);
+
+      console.log("Registration successful:", user);
+      console.log("Full Name:", user.displayName);
+      console.log("Email:", user.email);
+      console.log("UID:", user.uid);
+
+      navigate("/");
+    } catch (error) {
+      console.error("Registration failed:", error.message);
+    }
   };
 
   return (
