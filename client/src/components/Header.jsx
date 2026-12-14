@@ -40,7 +40,7 @@ function Header() {
         </ul>
       </nav>
       <div className="header-authentication-container">
-        <Link to="/login" className="header-auth-link">
+        <Link to="/register" className="header-auth-link">
           <UserRound size={18} />
           <span>Log in / Register</span>
         </Link>
