@@ -1,4 +1,9 @@
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signInWithEmailAndPassword,
+  signOut,
+} from "firebase/auth";
 
 import { auth } from "../firebase/firebase";
 
@@ -16,4 +21,20 @@ export const registerUser = async (fullName, email, password) => {
   });
 
   return userCredential.user;
+};
+
+// Login
+export const loginUser = async (email, password) => {
+  const userCredential = await signInWithEmailAndPassword(
+    auth,
+    email,
+    password,
+  );
+
+  return userCredential.user;
+};
+
+// Logout
+export const logoutUser = async () => {
+  await signOut(auth);
 };

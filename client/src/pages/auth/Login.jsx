@@ -1,10 +1,28 @@
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { loginUser } from "../../services/authService";
 import "./Auth.css";
 
 function Login() {
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Firebase login logic will go here.
+
+    const formData = new FormData(e.currentTarget);
+
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    try {
+      const user = await loginUser(email, password);
+
+      console.log("Login successful:", user.displayName);
+
+      navigate("/");
+    } catch (error) {
+      console.error("Login failed:", error.message);
+    }
   };
 
   return (
