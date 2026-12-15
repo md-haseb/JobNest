@@ -1,13 +1,19 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../../services/authService";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import "./Auth.css";
 
 function Register() {
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setErrorMessage("");
+    setLoading(true);
 
     const formData = new FormData(e.currentTarget);
 
@@ -25,7 +31,32 @@ function Register() {
 
       navigate("/");
     } catch (error) {
-      console.error("Registration failed:", error.message);
+      console.error("Registration failed:", error.code);
+
+      switch (error.code) {
+        case "auth/email-already-in-use":
+          setErrorMessage("This email is already registered.");
+          break;
+
+        case "auth/invalid-email":
+          setErrorMessage("Please enter a valid email address.");
+          break;
+
+        case "auth/weak-password":
+          setErrorMessage("Please choose a stronger password.");
+          break;
+
+        case "auth/network-request-failed":
+          setErrorMessage(
+            "Network error. Please check your internet connection.",
+          );
+          break;
+
+        default:
+          setErrorMessage("Registration failed. Please try again.");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -78,8 +109,14 @@ function Register() {
             />
           </div>
 
-          <button type="submit" className="auth-submit">
-            Create Account
+          {errorMessage && (
+            <p className="auth-error" role="alert">
+              {errorMessage}
+            </p>
+          )}
+
+          <button type="submit" className="auth-submit" disabled={loading}>
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 

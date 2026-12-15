@@ -113,6 +113,13 @@
   background-color: #1b1b70;
 }
 
+.auth-submit:disabled {
+  background-color: #9ca3af;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
 .auth-switch {
   margin: 26px 0 0;
   color: #777777;
@@ -129,6 +136,16 @@
 .auth-switch a:hover,
 .auth-forgot a:hover {
   text-decoration: underline;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
 }
 
 @media (max-width: 480px) {
