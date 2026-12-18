@@ -148,6 +148,15 @@
   font-size: 13px;
 }
 
+.auth-success {
+  color: #166534;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
 @media (max-width: 480px) {
   .auth-page {
     padding: 20px 16px;

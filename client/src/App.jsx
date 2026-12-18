@@ -135,13 +135,16 @@ import Faq from "./pages/FaqPage.jsx";
 
 import Register from "./pages/auth/Register.jsx";
 import Login from "./pages/auth/Login.jsx";
+import ForgotPassword from "./pages/auth/ForgotPassword";
 
 import "./App.css";
 
 function App() {
   const location = useLocation();
 
-  const isAuthPage = ["/register", "/login"].includes(location.pathname);
+  const isAuthPage = ["/register", "/login", "/forgot-password"].includes(
+    location.pathname,
+  );
 
   return (
     <div className="app-layout">
@@ -163,6 +166,7 @@ function App() {
           {/* Authentication routes */}
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Routes>
       </main>
 
