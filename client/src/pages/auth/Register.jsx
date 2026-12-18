@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { registerUser } from "../../services/authService";
 import { useState } from "react";
 import "./Auth.css";
@@ -8,6 +8,10 @@ function Register() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo = location.state?.from || "/";
+  const action = location.state?.action;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,7 +33,7 @@ function Register() {
       console.log("Email:", user.email);
       console.log("UID:", user.uid);
 
-      navigate("/");
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       console.error("Registration failed:", error.code);
 
@@ -121,7 +125,10 @@ function Register() {
         </form>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Log in</Link>
+          Already have an account?{" "}
+          <Link to="/login" state={{ from: redirectTo, action }}>
+            Log in
+          </Link>
         </p>
       </div>
     </div>

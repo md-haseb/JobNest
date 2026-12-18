@@ -136,9 +136,11 @@
 import "./JobCard.css";
 
 import { Bookmark, Building2 } from "lucide-react";
-import { Link } from "react-router-dom";
 
 import { useSavedJobs } from "../../context/SavedJobsContext.jsx";
+
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const employmentTypeLabels = {
   FULLTIME: "Full-Time",
@@ -151,6 +153,24 @@ function JobCard({ job }) {
   const { isJobSaved, toggleSavedJob } = useSavedJobs();
 
   const saved = isJobSaved(job.id);
+
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleSaveJob = () => {
+    if (!user) {
+      navigate("/login", {
+        state: {
+          from: location.pathname,
+          action: "save",
+        },
+      });
+      return;
+    }
+
+    toggleSavedJob(job);
+  };
 
   return (
     <article className="job-card">
@@ -206,7 +226,7 @@ function JobCard({ job }) {
         className={`save-button ${saved ? "saved" : ""}`}
         aria-label={saved ? "Unsave job" : "Save job"}
         aria-pressed={saved}
-        onClick={() => toggleSavedJob(job)}
+        onClick={handleSaveJob}
       >
         <Bookmark size={21} fill={saved ? "currentColor" : "none"} />
       </button>

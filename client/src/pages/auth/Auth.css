@@ -157,6 +157,35 @@
   font-size: 14px;
 }
 
+.auth-info {
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid #dadaf5;
+  border-radius: 8px;
+  background-color: #f5f5ff;
+}
+
+.auth-info-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #242590;
+}
+
+.auth-info-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-info p {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .auth-page {
     padding: 20px 16px;

@@ -136,6 +136,7 @@ import Faq from "./pages/FaqPage.jsx";
 import Register from "./pages/auth/Register.jsx";
 import Login from "./pages/auth/Login.jsx";
 import ForgotPassword from "./pages/auth/ForgotPassword";
+import RequireAuth from "./components/RequireAuth.jsx";
 
 import "./App.css";
 
@@ -154,8 +155,24 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/jobs/:jobId" element={<JobDetailsPage />} />
-          <Route path="/saved-jobs" element={<SavedJobs />} />
-          <Route path="/track-jobs" element={<TrackJobs />} />
+
+          <Route
+            path="/saved-jobs"
+            element={
+              <RequireAuth action="view-saved-jobs">
+                <SavedJobs />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/track-jobs"
+            element={
+              <RequireAuth action="view-tracked-jobs">
+                <TrackJobs />
+              </RequireAuth>
+            }
+          />
 
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

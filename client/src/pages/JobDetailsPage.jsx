@@ -1,9 +1,10 @@
 import "./JobDetailsPage.css";
 
 import { useTrackedJobs } from "../context/TrackedJobsContext.jsx";
-import { useLocation, useParams, Link } from "react-router-dom";
+import { useLocation, useParams, Link, useNavigate } from "react-router-dom";
 
 import { useSavedJobs } from "../context/SavedJobsContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 import {
   Building2,
@@ -48,6 +49,8 @@ const trackingStatusConfig = {
 function JobDetailsPage() {
   const location = useLocation();
   const { jobId } = useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   const job = location.state?.job;
 
@@ -55,7 +58,7 @@ function JobDetailsPage() {
 
   const { getJobStatus, trackJob } = useTrackedJobs();
 
-  const applicationStatus = getJobStatus(job.id);
+  const applicationStatus = getJobStatus(job?.id);
 
   if (!job) {
     return (
@@ -68,7 +71,47 @@ function JobDetailsPage() {
   const saved = isJobSaved(job.id);
 
   const handleSaveJob = () => {
+    if (!user) {
+      navigate("/login", {
+        state: {
+          from: location.pathname,
+          action: "save",
+        },
+      });
+      return;
+    }
+
     toggleSavedJob(job);
+  };
+
+  const handleTrackJob = (status) => {
+    if (!user) {
+      navigate("/login", {
+        state: {
+          from: location.pathname,
+          action: "track",
+        },
+      });
+      return;
+    }
+
+    if (status) {
+      trackJob(job, status);
+    }
+  };
+
+  const handleViewApplication = () => {
+    if (!user) {
+      navigate("/login", {
+        state: {
+          from: "/track-jobs",
+          action: "view-application",
+        },
+      });
+      return;
+    }
+
+    navigate("/track-jobs");
   };
 
   const salary =
@@ -157,13 +200,7 @@ function JobDetailsPage() {
                   id="track-job-status"
                   className="track-job-select"
                   value={applicationStatus}
-                  onChange={(e) => {
-                    const status = e.target.value;
-
-                    if (status) {
-                      trackJob(job, status);
-                    }
-                  }}
+                  onChange={(e) => handleTrackJob(e.target.value)}
                 >
                   <option value="">Select application status</option>
                   <option value="Applied">Applied</option>
@@ -192,9 +229,13 @@ function JobDetailsPage() {
                 </p>
               )}
 
-              <Link to="/track-jobs" className="view-application-button">
+              <button
+                type="button"
+                className="view-application-button"
+                onClick={handleViewApplication}
+              >
                 View Application
-              </Link>
+              </button>
             </div>
           </div>
 
